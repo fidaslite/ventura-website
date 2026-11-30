@@ -248,12 +248,12 @@ export default function HeroSlideshow() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 px-2"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-2"
         >
           {/* Primary Button */}
           <button
             onClick={() => navigateToPage(heroData.primaryButton.link)}
-            className="w-full sm:w-auto min-w-[100px] sm:min-w-[150px] px-5 sm:px-8 py-3 sm:py-4 
+            className="w-full sm:w-auto min-w-[100px] sm:min-w-[140px] px-5 sm:px-7 py-3 sm:py-4 
                        bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full 
                        transition-transform duration-200 hover:scale-105 flex items-center justify-center
                        shadow-md text-base sm:text-lg"
@@ -262,10 +262,28 @@ export default function HeroSlideshow() {
             See How It Works
           </button>
 
+          {/* Events Button */}
+          <button
+            onClick={() => navigateToPage('/events')}
+            className="w-full sm:w-auto min-w-[100px] sm:min-w-[150px] px-5 sm:px-7 py-3 sm:py-4 
+                       bg-gradient-to-r from-blue-700 via-indigo-600 to-teal-600 hover:from-blue-800 hover:to-indigo-700 
+                       text-white font-medium rounded-full text-base sm:text-lg transition-all duration-200 
+                       hover:scale-105 flex items-center justify-center gap-2.5 shadow-md border border-white/20 relative group"
+          >
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-80"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-400"></span>
+            </span>
+            <span>Events</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-full text-teal-100 border border-white/10">
+              ITME 2026
+            </span>
+          </button>
+
           {/* Secondary Button */}
           <button
             onClick={() => (window.location.href = '/contact')}
-            className="w-full sm:w-auto  min-w-[100px] sm:min-w-[150px] px-5 sm:px-8 py-3 sm:py-4 
+            className="w-full sm:w-auto min-w-[100px] sm:min-w-[140px] px-5 sm:px-7 py-3 sm:py-4 
                        bg-white/90 hover:bg-white border-2 border-blue-600 text-blue-600 
                        font-medium rounded-full text-base sm:text-lg transition-all duration-200 
                        hover:scale-105 flex items-center justify-center shadow-md backdrop-blur-sm"
