@@ -64,13 +64,13 @@ export default function EventPageClient() {
     {
       id: "inspection",
       title: "Fabric Inspection",
-      subtitle: "On-Loom & Off-Loom Quality Stations",
+      subtitle: "From inspection to dispatch with proof",
       image: "/images/solutions/FIDAS_apparel_fabric_inspection_solution.jpg",
       points: [
-        "High-precision defect stickering & marking system",
-        "Automated fabric roll sorting & classification",
-        "Continuous roll doffing and defect tracking",
-        "Universal retrofit for grey, denim, and woven frames",
+        "Tap defects, no writing — Inspector taps the defect on touch screen. No registers.",
+        "Auto-grading — FIDAS calculates 4-Point and grades the roll Fresh / FRC / Waste instantly.",
+        "Auto barcode label — Every roll gets grade, meters, weight and defect list on one label.",
+        "Live reports — Shift, machine, lot and buyer-wise reports in seconds.",
       ],
       tag: "Automation Station",
       link: "/products/hardware",
