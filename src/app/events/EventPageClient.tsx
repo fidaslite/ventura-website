@@ -24,6 +24,7 @@ import {
   BarChart3,
   Award,
   Navigation,
+  Users,
 } from "lucide-react";
 import CountdownTimer from "./components/CountdownTimer";
 import MeetingBookingModal from "./components/MeetingBookingModal";
@@ -87,6 +88,136 @@ export default function EventPageClient() {
       ],
       tag: "IoT Hardware",
       link: "/products/hardware/width-measurement-system",
+    },
+    // {
+    //   "id": "label-applicator",
+    //   "title": "Real-Time Label Applicator",
+    //   "subtitle": "Smart Industrial IoT Hardware",
+    //   "image": "/images/solutions/FIDAS_realtime_label_applicator.png",
+    //   "points": [
+    //     "Automatically applies labels along fabric edges when major or cuttable defects are detected",
+    //     "Integrates seamlessly with FIDAS software to identify and mark defective areas",
+    //     "Improves operator efficiency and simplifies defect identification",
+    //     "Easy to install, operate, and integrate into existing production lines"
+    //   ],
+    //   "tag": "IoT Hardware",
+    //   "link": "/products/hardware/real-time-label-applicator"
+    // }
+  ];
+
+  const hardwareProducts = [
+    {
+      id: "ai-camera-print-inspection",
+      title: "AI Camera Print Inspection",
+      subtitle: "Real-Time Print Defect Detection",
+      image: "/images/events/hardware/ai-camera-print-inspection.jpg",
+      imageFit: "cover" as const,
+      tag: "AI Vision",
+      points: [
+        "Real-time defect identification alerts the printing team immediately",
+        "Stops recurring defects from continuing across production runs",
+        "Identifies defects as small as 0.5 mm with high accuracy",
+        "Detects registration errors, smudges, misprints & spot print defects",
+      ],
+    },
+    {
+      id: "digital-pick-counter",
+      title: "Digital Pick Counter",
+      subtitle: "Pocket-Sized EPI / PPI / Course / Wales Counter",
+      image: "/images/events/hardware/digital-pick-counter.jpg",
+      imageFit: "contain" as const,
+      tag: "Handheld IoT",
+      points: [
+        "Compact, pocket-sized EPI, PPI, Course & Wales counter",
+        "Built-in battery engineered for convenient shop-floor operation",
+        "Bluetooth connectivity for easy data transfer to mobile phone or PC",
+        "Scheduled for commercial launch in early 2027",
+      ],
+    },
+    {
+      id: "length-measurement-counter",
+      title: "Length Measurement Counter",
+      subtitle: "Industrial TFT Touchscreen Meter Counter",
+      image: "/images/events/hardware/length-measurement-counter.jpg",
+      imageFit: "contain" as const,
+      tag: "Precision Counter",
+      points: [
+        "Reliable operation from -5°C to 60°C with power-failure data retention",
+        "TFT touchscreen with software length calibration & wired/push-button reset",
+        "Counts up to 9,999 meters with a durable rubberised wheel",
+        "Includes RS-232 PC connectivity and a 1-year warranty",
+      ],
+    },
+    {
+      id: "camera-fabric-width-measurement",
+      title: "Camera Based Fabric Width Measurement",
+      subtitle: "24/7 Automated Optical Width System",
+      image: "/images/events/hardware/camera-width-measurement.jpg",
+      imageFit: "cover" as const,
+      tag: "Camera Vision",
+      points: [
+        "Retrofittable to any machine for continuous 24/7 operation",
+        "Ensures ±3 mm width accuracy at 60 MPM (3 readings/meter)",
+        "Integrates encoders, fabric sensors, auto-lighting & ERP API retrieval",
+        "Delivers deviation alerts and batch-wise graphical reports",
+      ],
+    },
+    {
+      id: "sensor-fabric-width-measurement",
+      title: "Sensor Based Fabric Width Measurement",
+      subtitle: "Real-Time Non-Contact Edge Monitoring",
+      image: "/images/events/hardware/sensor-width-measurement.jpg",
+      imageFit: "cover" as const,
+      tag: "IoT Sensor",
+      points: [
+        "High-accuracy non-contact sensors measure moving fabric width",
+        "Operates seamlessly during fabric inspection and mapping",
+        "Real-time monitoring feeds live width data directly to FIDAS",
+        "Triggers alerts whenever fabric width falls below the required level",
+      ],
+    },
+    {
+      id: "real-time-label-applicator",
+      title: "Real-Time Label Applicator",
+      subtitle: "Automated Defect Edge Labeling System",
+      image: "/images/events/hardware/real-time-label-applicator.jpg",
+      imageFit: "contain" as const,
+      tag: "Auto Labeling",
+      points: [
+        "Integrates with FIDAS software for automated defect marking",
+        "Places labels along the fabric edge for major or cuttable defects",
+        "Helps operators easily spot defective areas and boost efficiency",
+        "Easy to install, operate, and integrate into existing production lines",
+      ],
+    },
+  ];
+
+  const otherProducts = [
+    {
+      id: "swipe",
+      title: "Swipe",
+      subtitle: "Process House WIP Monitoring & Tracking Solution",
+      image: "/images/events/other-products/swipe.jpg",
+      tag: "WIP Tracking",
+      points: [
+        "Monitors production start and end time on each process",
+        "Tracks every roll, machine, and operator live in real time",
+        "Complete visibility from greige to finished fabric",
+        "Helps improve process house efficiency and production throughput",
+      ],
+    },
+    {
+      id: "tracks",
+      title: "Tracks",
+      subtitle: "Smart Warehouse Management Solution",
+      image: "/images/events/other-products/tracks.jpg",
+      tag: "Warehouse Management",
+      points: [
+        "Tracks fabric rolls from production to storage via QR/barcode scanning",
+        "Eliminates manual entries and streamlines floor-to-rack handoffs",
+        "Automatically assigns racks and suggests roll removal based on sales orders (SO)",
+        "Provides real-time stock updates across your warehouse",
+      ],
     },
   ];
 
@@ -242,10 +373,11 @@ export default function EventPageClient() {
             transition={{ duration: 0.8, delay: 0.45 }}
             className="mb-10"
           >
-            <div className="text-xs uppercase tracking-widest text-teal-300 font-semibold mb-3">
-              Event Countdown to Day 1
-            </div>
-            <CountdownTimer targetDate="2026-12-04T09:00:00+05:30" />
+            <CountdownTimer
+              targetDate="2026-12-04T09:00:00+05:30"
+              countdownLabel="Event Countdown to Day 1"
+              elapsedLabel="Event Started • Time Elapsed"
+            />
           </motion.div>
 
           {/* Location Card Pill */}
@@ -299,10 +431,10 @@ export default function EventPageClient() {
                   Exclusive Booth Challenge
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-white">
-                  Meet Us at the Event — Play & Win!
+                  Meet Us at the Event
                 </h3>
                 <p className="text-slate-300 text-sm mt-1 ">
-                  Challenge our AI fabric cameras live at the booth! Test your manual inspection speed vs. FIDAS defect detection and take home exclusive tech gear &amp; free factory ROI audits.
+                  We look forward to connecting with you! Visit us at Stalls H5K5 to explore our innovative solutions and meet our team.
                 </p>
               </div>
             </div>
@@ -356,7 +488,7 @@ export default function EventPageClient() {
                       </linearGradient>
                     </defs>
                   </svg> */}
-                  <Image src="/images/ITME-logo.png" alt="ITME-Logo"  fill/>
+                  <Image src="/images/ITME-logo.png" alt="ITME-Logo" fill />
                 </div>
                 <div className="font-extrabold text-xl text-gray-900 tracking-tight">
                   INDIA ITME SOCIETY
@@ -503,7 +635,175 @@ export default function EventPageClient() {
       </section>
 
       {/* =========================================================================
-          SECTION 5: "WHY FIDAS" VALUE PROPOSITION MATRIX
+          SECTION 5: "OUR HARDWARE PRODUCTS" SHOWCASE (LIGHT THEME)
+      ========================================================================= */}
+      <section className="py-20 sm:py-28 bg-gradient-to-b from-white via-blue-50/40 to-gray-50 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">
+              <Gauge className="w-3.5 h-3.5" />
+              Precision Textile Hardware
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-gray-900 mb-4">
+              Our Hardware Products
+            </h2>
+            <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
+              Engineered to integrate seamlessly with FIDAS software, our industrial hardware brings automated vision, accurate measurement, and real-time defect marking to your production floor.
+            </p>
+          </div>
+
+          {/* 6 Hardware Product Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {hardwareProducts.map((product, index) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="group rounded-3xl bg-white border border-gray-200/90 hover:border-blue-400/70 shadow-lg hover:shadow-xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5"
+              >
+                {/* Image Container */}
+                <div
+                  className={`relative h-56 sm:h-64 w-full overflow-hidden ${product.imageFit === "contain"
+                    ? "bg-white border-b border-gray-100"
+                    : "bg-slate-100"
+                    }`}
+                >
+                  <Image
+                    src={product.image}
+                    alt={product.title}
+                    fill
+                    className={`${product.imageFit === "contain"
+                      ? "object-contain p-4"
+                      : "object-cover"
+                      } group-hover:scale-105 transition-transform duration-500`}
+                  />
+                  {product.imageFit === "cover" && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent" />
+                  )}
+                  <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1 rounded-full bg-blue-600/90 text-white text-xs font-semibold backdrop-blur-md shadow-sm">
+                      {product.tag}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content Body */}
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                      {product.title}
+                    </h3>
+                    <p className="text-xs uppercase tracking-wider text-blue-600/80 font-semibold mt-1 mb-5">
+                      {product.subtitle}
+                    </p>
+
+                    <ul className="space-y-3">
+                      {product.points.map((pt, pIdx) => (
+                        <li
+                          key={pIdx}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-600"
+                        >
+                          <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0 mt-0.5" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 6: "OTHER PRODUCTS" SHOWCASE (DARK THEME)
+      ========================================================================= */}
+      <section className="py-20 bg-slate-900 text-white relative overflow-hidden">
+        {/* Decorative Grid */}
+        <div
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at center, #60a5fa 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-teal-300 text-xs font-bold uppercase tracking-wider mb-3">
+              <Layers className="w-3.5 h-3.5" />
+              Extended Mill Operations Suite
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4">
+              Other Products
+            </h2>
+            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+              Extend digital traceability beyond inspection tables with live process-house WIP monitoring and automated QR/barcode warehouse roll management.
+            </p>
+          </div>
+
+          {/* 2 Showcase Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {otherProducts.map((product, index) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.15 }}
+                className="group rounded-3xl bg-slate-800/80 border border-slate-700/80 hover:border-teal-400/50 shadow-xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5"
+              >
+                {/* Image Container */}
+                <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-950">
+                  <Image
+                    src={product.image}
+                    alt={product.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent" />
+                  <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1 rounded-full bg-blue-600/90 text-white text-xs font-semibold backdrop-blur-md">
+                      {product.tag}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content Body */}
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-2xl font-bold text-white group-hover:text-teal-300 transition-colors">
+                      {product.title}
+                    </h3>
+                    <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold mt-1 mb-5">
+                      {product.subtitle}
+                    </p>
+
+                    <ul className="space-y-3 mb-2">
+                      {product.points.map((pt, pIdx) => (
+                        <li
+                          key={pIdx}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300"
+                        >
+                          <CheckCircle className="w-4 h-4 text-teal-400 flex-shrink-0 mt-0.5" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 7: "WHY FIDAS" VALUE PROPOSITION MATRIX
       ========================================================================= */}
       <section className="py-20 sm:py-28 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -582,7 +882,7 @@ export default function EventPageClient() {
       </section>
 
       {/* =========================================================================
-          SECTION 6: BOTTOM CONCIERGE & MEETING RESERVATION BANNER
+          SECTION 8: BOTTOM CONCIERGE & MEETING RESERVATION BANNER
       ========================================================================= */}
       <section className="py-20 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white relative overflow-hidden">
         {/* Subtle decorative circles */}
@@ -600,7 +900,7 @@ export default function EventPageClient() {
                 </div>
 
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-                  Meet Us at the Event 
+                  Meet Us at the Event
                 </h2>
 
                 <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
@@ -618,8 +918,12 @@ export default function EventPageClient() {
                     <span><strong>Venue:</strong> India Expo Centre &amp; Mart (IEML), Greater Noida, UP, India</span>
                   </div>
                   <div className="flex items-center gap-3">
+                    <Users className="w-4 h-4 text-teal-400 flex-shrink-0" />
+                    <span><strong>Contact the team:</strong> Mr. Regis Xavier / +91 99629 36356 / contact@fidas.in </span>
+                  </div>
+                  <div className="flex items-center gap-3">
                     <Phone className="w-4 h-4 text-teal-400 flex-shrink-0" />
-                    <span><strong>Direct Hotline:</strong> +91 99629 36356 / info@ventura.in</span>
+                    <span><strong>Direct Hotline:</strong> 044 4282 6060 / hello@fidaslite.com</span>
                   </div>
                 </div>
 
